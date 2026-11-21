@@ -30,7 +30,7 @@ public record User
 
     // Used by System.Text.Json; tolerates either field, or neither
     [JsonConstructor]
-    private User(
+    internal User(
         string name,
         string? passwordHash,
         bool? hasPassword,
