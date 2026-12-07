@@ -49,9 +49,6 @@ public sealed class RabbitMqFixture : IAsyncLifetime, IDisposable
 
         managementClient = new ManagementClient(Endpoint, User, Password);
         await WaitForRabbitMqReadyAsync(cts.Token);
-
-        var overview = await ManagementClient.GetOverviewAsync();
-        rabbitmqVersion = new Version(overview.RabbitmqVersion);
     }
 
     public async Task DisposeAsync()
@@ -120,7 +117,13 @@ public sealed class RabbitMqFixture : IAsyncLifetime, IDisposable
     {
         try
         {
-            return await ManagementClient.IsAliveAsync(VirtualHost, cancellationToken);
+            if (!await ManagementClient.IsAliveAsync(VirtualHost, cancellationToken))
+                return false;
+
+            // /api/overview may keep returning 500 for a while after the aliveness check succeeds
+            var overview = await ManagementClient.GetOverviewAsync(cancellationToken: cancellationToken);
+            rabbitmqVersion = new Version(overview.RabbitmqVersion);
+            return true;
         }
         catch (OperationCanceledException)
         {

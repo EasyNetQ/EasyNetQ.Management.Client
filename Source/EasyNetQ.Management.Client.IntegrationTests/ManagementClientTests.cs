@@ -61,6 +61,15 @@ public class ManagementClientTests
 
     private const string TestVHost = "management_test_virtual_host";
 
+    // RabbitMQ 4.4+ no longer returns password_hash from /api/users
+    private FluentAssertions.Equivalency.EquivalencyOptions<UserInfo> ConfigureUserComparison(
+        FluentAssertions.Equivalency.EquivalencyOptions<UserInfo> options
+    )
+    {
+        options = options.ExcludingMissingMembers();
+        return fixture.RabbitmqVersion >= new Version("4.4") ? options.Excluding(o => o.PasswordHash) : options;
+    }
+
     [Fact]
     public async Task Should_be_able_to_change_the_password_of_a_user()
     {
@@ -72,7 +81,10 @@ public class ManagementClientTests
         var updatedUser = await fixture.ManagementClient.GetUserAsync(TestUser);
 
         updatedUser.Should().BeEquivalentTo(user, options => options.Excluding(o => o.PasswordHash));
-        updatedUser.PasswordHash.Should().NotBe(user.PasswordHash);
+        if (fixture.RabbitmqVersion < new Version("4.4"))
+            updatedUser.PasswordHash.Should().NotBe(user.PasswordHash);
+        else
+            updatedUser.HasPassword.Should().BeTrue();
     }
 
     [Fact(Skip = "Requires at least a connection")]
@@ -191,7 +203,7 @@ public class ManagementClientTests
 
         user.Name.Should().Be(testUser);
         user.Should().BeEquivalentTo(userInfo with { HashingAlgorithm = HashAlgorithmName.SHA256 },
-            options => options.ExcludingMissingMembers());
+            ConfigureUserComparison);
 
         // validate authentication
         var mc = new ManagementClient(fixture.ManagementClient.Endpoint, testUser, "topSecret");
@@ -208,7 +220,7 @@ public class ManagementClientTests
         var user = await fixture.ManagementClient.GetUserAsync(testUser);
 
         user.Name.Should().Be(testUser);
-        user.Should().BeEquivalentTo(userInfo, options => options.ExcludingMissingMembers());
+        user.Should().BeEquivalentTo(userInfo, ConfigureUserComparison);
 
         // validate authentication
         var mc = new ManagementClient(fixture.ManagementClient.Endpoint, testUser, "topSecret");
@@ -239,7 +251,7 @@ public class ManagementClientTests
 
         user.Name.Should().Be(testUser);
         user.Should().BeEquivalentTo(userInfo with { HashingAlgorithm = HashAlgorithmName.SHA256 },
-            options => options.ExcludingMissingMembers());
+            ConfigureUserComparison);
     }
 
     [Fact]
@@ -278,7 +290,7 @@ public class ManagementClientTests
         HaPromote? haPromoteOnFailure = fixture.RabbitmqVersion < new Version("4.0") ? HaPromote.Always : null;
         HaPromote? haPromoteOnShutdown = fixture.RabbitmqVersion < new Version("4.0") ? HaPromote.WhenSynced : null;
         QueueVersion queueVersion = fixture.RabbitmqVersion >= new Version("3.12") ? QueueVersion.V2 : QueueVersion.V1;
-        const QueueLocator queueMasterLocator = QueueLocator.ClientLocal;
+        QueueLocator? queueMasterLocator = fixture.RabbitmqVersion < new Version("4.3") ? QueueLocator.ClientLocal : null;
         const uint deliveryLimit = 3;
         const Model.DeadLetterStrategy deadLetterStrategy = Model.DeadLetterStrategy.AtLeastOnce;
         const QueueLocator queueLeaderLocator = QueueLocator.Balanced;
@@ -1420,7 +1432,7 @@ public class ManagementClientTests
                         Timestamp: default,
                         Type: "dynamic",
                         State: "starting"),
-                    options => options.Excluding(ss => ss.Timestamp));
+                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
             }
             catch
             {
@@ -1433,9 +1445,9 @@ public class ManagementClientTests
                         Type: "dynamic",
                         State: "terminated",
 
-                        Reason: "\"needed a restart\""
+                        Reason: fixture.RabbitmqVersion >= new Version("4.3") ? "failed to set up topology" : "\"needed a restart\""
                     ),
-                    options => options.Excluding(ss => ss.Timestamp));
+                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
                 break;
             }
         }
@@ -1489,7 +1501,7 @@ public class ManagementClientTests
                         Timestamp: default,
                         Type: "dynamic",
                         State: "starting"),
-                    options => options.Excluding(ss => ss.Timestamp));
+                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
             }
             catch
             {
@@ -1514,7 +1526,7 @@ public class ManagementClientTests
                         DestExchangeKey: parameterShovelValue.DestExchangeKey,
                         BlockedStatus: fixture.RabbitmqVersion >= new Version("3.11") ? "running" : null
                     ),
-                    options => options.Excluding(ss => ss.Timestamp));
+                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
                 break;
             }
         }

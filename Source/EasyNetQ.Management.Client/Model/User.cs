@@ -6,9 +6,10 @@ namespace EasyNetQ.Management.Client.Model;
 
 public record User(
     string Name,
-    string PasswordHash,
+    string? PasswordHash,
     IReadOnlyList<string> Tags,
     [property: JsonConverter(typeof(HashAlgorithmNameConverter))]
     HashAlgorithmName? HashingAlgorithm = null,
-    Limits? Limits = null
+    Limits? Limits = null,
+    bool? HasPassword = null
 );
