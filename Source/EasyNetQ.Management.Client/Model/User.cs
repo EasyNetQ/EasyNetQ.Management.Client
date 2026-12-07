@@ -56,19 +56,4 @@ public record User
     public HashAlgorithmName? HashingAlgorithm { get; init; }
 
     public Limits? Limits { get; init; }
-
-    public void Deconstruct(
-        out string name,
-        out string? passwordHash,
-        out IReadOnlyList<string> tags,
-        out HashAlgorithmName? hashingAlgorithm,
-        out Limits? limits
-    )
-    {
-        name = Name;
-        passwordHash = PasswordHash;
-        tags = Tags;
-        hashingAlgorithm = HashingAlgorithm;
-        limits = Limits;
-    }
 }
