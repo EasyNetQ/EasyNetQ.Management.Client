@@ -1488,7 +1488,11 @@ namespace EasyNetQ.Management.Client.Model
                     string? DestExchange = null,
                     string? DestExchangeKey = null,
                     string? BlockedStatus = null,
-                    string? Reason = null) { }
+                    string? Reason = null,
+                    long? Pending = default,
+                    string? Remaining = null,
+                    string? RemainingUnacked = null,
+                    long? Forwarded = default) { }
         public string? BlockedStatus { get; init; }
         public string? DestExchange { get; init; }
         public string? DestExchangeKey { get; init; }
@@ -1497,11 +1501,17 @@ namespace EasyNetQ.Management.Client.Model
         public string? DestUri { get; init; }
         [System.Text.Json.Serialization.JsonIgnore]
         public System.Collections.Generic.IReadOnlyDictionary<string, object?>? ExtensionData { get; set; }
+        public long? Forwarded { get; init; }
         [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, System.Text.Json.JsonElement>? JsonExtensionData { get; set; }
         public string Name { get; init; }
         public string Node { get; init; }
+        public long? Pending { get; init; }
         public string? Reason { get; init; }
+        [System.Text.Json.Serialization.JsonConverter(typeof(EasyNetQ.Management.Client.Serialization.NumberOrStringAsStringConverter?))]
+        public string? Remaining { get; init; }
+        [System.Text.Json.Serialization.JsonConverter(typeof(EasyNetQ.Management.Client.Serialization.NumberOrStringAsStringConverter?))]
+        public string? RemainingUnacked { get; init; }
         public string? SrcExchange { get; init; }
         public string? SrcExchangeKey { get; init; }
         public string? SrcProtocol { get; init; }

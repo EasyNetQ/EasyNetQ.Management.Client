@@ -1432,7 +1432,7 @@ public class ManagementClientTests
                         Timestamp: default,
                         Type: "dynamic",
                         State: "starting"),
-                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
+                    options => options.Excluding(ss => ss.Timestamp));
             }
             catch
             {
@@ -1447,7 +1447,7 @@ public class ManagementClientTests
 
                         Reason: fixture.RabbitmqVersion >= new Version("4.3") ? "failed to set up topology" : "\"needed a restart\""
                     ),
-                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
+                    options => options.Excluding(ss => ss.Timestamp));
                 break;
             }
         }
@@ -1501,7 +1501,7 @@ public class ManagementClientTests
                         Timestamp: default,
                         Type: "dynamic",
                         State: "starting"),
-                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
+                    options => options.Excluding(ss => ss.Timestamp));
             }
             catch
             {
@@ -1524,9 +1524,14 @@ public class ManagementClientTests
                         DestQueue: parameterShovelValue.DestQueue,
                         DestExchange: parameterShovelValue.DestExchange,
                         DestExchangeKey: parameterShovelValue.DestExchangeKey,
-                        BlockedStatus: fixture.RabbitmqVersion >= new Version("3.11") ? "running" : null
+                        BlockedStatus: fixture.RabbitmqVersion >= new Version("3.11") ? "running" : null,
+
+                        Pending: fixture.RabbitmqVersion >= new Version("4.1") ? 0 : null,
+                        Remaining: fixture.RabbitmqVersion >= new Version("4.1") ? "unlimited" : null,
+                        RemainingUnacked: fixture.RabbitmqVersion >= new Version("4.1") ? "unlimited" : null,
+                        Forwarded: fixture.RabbitmqVersion >= new Version("4.1") ? 0 : null
                     ),
-                    options => options.Excluding(ss => ss.Timestamp).Excluding(ss => ss.ExtensionData).Excluding(ss => ss.JsonExtensionData));
+                    options => options.Excluding(ss => ss.Timestamp));
                 break;
             }
         }
