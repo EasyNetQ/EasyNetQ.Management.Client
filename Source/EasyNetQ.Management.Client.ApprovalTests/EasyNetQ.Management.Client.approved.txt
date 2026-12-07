@@ -1550,7 +1550,8 @@ namespace EasyNetQ.Management.Client.Model
     }
     public class User : System.IEquatable<EasyNetQ.Management.Client.Model.User>
     {
-        public User(string Name, string? PasswordHash, System.Collections.Generic.IReadOnlyList<string> Tags, System.Security.Cryptography.HashAlgorithmName? HashingAlgorithm = default, EasyNetQ.Management.Client.Model.Limits? Limits = null, bool? HasPassword = default) { }
+        public User(string Name, bool HasPassword, System.Collections.Generic.IReadOnlyList<string> Tags, System.Security.Cryptography.HashAlgorithmName? HashingAlgorithm = default, EasyNetQ.Management.Client.Model.Limits? Limits = null) { }
+        public User(string Name, string PasswordHash, System.Collections.Generic.IReadOnlyList<string> Tags, System.Security.Cryptography.HashAlgorithmName? HashingAlgorithm = default, EasyNetQ.Management.Client.Model.Limits? Limits = null) { }
         public bool? HasPassword { get; init; }
         [System.Text.Json.Serialization.JsonConverter(typeof(EasyNetQ.Management.Client.Serialization.HashAlgorithmNameConverter))]
         public System.Security.Cryptography.HashAlgorithmName? HashingAlgorithm { get; init; }
@@ -1558,6 +1559,7 @@ namespace EasyNetQ.Management.Client.Model
         public string Name { get; init; }
         public string? PasswordHash { get; init; }
         public System.Collections.Generic.IReadOnlyList<string> Tags { get; init; }
+        public void Deconstruct(out string name, out string? passwordHash, out System.Collections.Generic.IReadOnlyList<string> tags, out System.Security.Cryptography.HashAlgorithmName? hashingAlgorithm, out EasyNetQ.Management.Client.Model.Limits? limits) { }
     }
     public class UserInfo : System.IEquatable<EasyNetQ.Management.Client.Model.UserInfo>
     {
