@@ -85,7 +85,7 @@ jobs:
             framework: net10.0
           # - os: windows-latest
           #   framework: net48
-      fail-fast: false
+      fail-fast: true
     steps:
       - name: Checkout
         uses: actions/checkout@v6
