@@ -26,7 +26,13 @@ public record ShovelStatus
     string? DestExchangeKey = null,
     string? BlockedStatus = null,
 
-    string? Reason = null
+    string? Reason = null,
+    long? Pending = null,
+    [property: JsonConverter(typeof(NumberOrStringAsStringConverter))]
+    string? Remaining = null,
+    [property: JsonConverter(typeof(NumberOrStringAsStringConverter))]
+    string? RemainingUnacked = null,
+    long? Forwarded = null
 )
 {
     [JsonExtensionData()]
