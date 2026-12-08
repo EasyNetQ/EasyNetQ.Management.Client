@@ -134,6 +134,6 @@ jobs:
         uses: NuGet/login@v1
         id: nuget-login
         with:
-          user: EasyNetQ
+          user: zidad # nuget.org user who created the trusted publishing policy
       - name: Publish
         run: dotnet nuget push '${{ github.workspace }}/Packages/*.*' --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
