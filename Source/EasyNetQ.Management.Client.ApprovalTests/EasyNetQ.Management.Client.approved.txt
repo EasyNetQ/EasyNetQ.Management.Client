@@ -652,7 +652,7 @@ namespace EasyNetQ.Management.Client.Model
                     string? LastBlockedBy,
                     string? LastBlockedAge,
                     long Channels,
-                    string Type,
+                    string? Type,
                     string Node,
                     string Name,
                     string? Address,
@@ -703,7 +703,7 @@ namespace EasyNetQ.Management.Client.Model
         public string? SslProtocol { get; init; }
         public string? State { get; init; }
         public long Timeout { get; init; }
-        public string Type { get; init; }
+        public string? Type { get; init; }
         public string User { get; init; }
         public string Vhost { get; init; }
     }
