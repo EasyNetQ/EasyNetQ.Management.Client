@@ -111,6 +111,8 @@ public interface IManagementClient : IDisposable
     [Get("/api/queues")]
     Task<PageResult<Queue>> GetQueuesByPageAsync(
         [QueryConverter(typeof(CriteriaQueryConverter))] PageCriteria pageCriteria,
+        [QueryConverter(typeof(CriteriaQueryConverter))] LengthsCriteria? lengthsCriteria = null,
+        [QueryConverter(typeof(CriteriaQueryConverter))] RatesCriteria? ratesCriteria = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -129,6 +131,8 @@ public interface IManagementClient : IDisposable
     Task<PageResult<Queue>> GetQueuesByPageAsync(
         string vhostName,
         [QueryConverter(typeof(CriteriaQueryConverter))] PageCriteria pageCriteria,
+        [QueryConverter(typeof(CriteriaQueryConverter))] LengthsCriteria? lengthsCriteria = null,
+        [QueryConverter(typeof(CriteriaQueryConverter))] RatesCriteria? ratesCriteria = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -147,7 +151,10 @@ public interface IManagementClient : IDisposable
     ///     A list of all vhosts.
     /// </summary>
     [Get("/api/vhosts")]
-    Task<IReadOnlyList<Vhost>> GetVhostsAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Vhost>> GetVhostsAsync(
+        [QueryConverter(typeof(CriteriaQueryConverter))] LengthsCriteria? lengthsCriteria = null,
+        [QueryConverter(typeof(CriteriaQueryConverter))] RatesCriteria? ratesCriteria = null,
+        CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     A list of all users.
@@ -435,7 +442,11 @@ public interface IManagementClient : IDisposable
     ///     Get an individual vhost by name
     /// </summary>
     [Get("/api/vhosts/{vhostName}")]
-    Task<Vhost> GetVhostAsync(string vhostName, CancellationToken cancellationToken = default);
+    Task<Vhost> GetVhostAsync(
+        string vhostName,
+        [QueryConverter(typeof(CriteriaQueryConverter))] LengthsCriteria? lengthsCriteria = null,
+        [QueryConverter(typeof(CriteriaQueryConverter))] RatesCriteria? ratesCriteria = null,
+        CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Get a user by name
