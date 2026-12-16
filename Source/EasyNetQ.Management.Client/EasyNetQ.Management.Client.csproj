@@ -59,6 +59,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Refit" Version="17.0.0" />
+    <!-- Refit brings 10.0.15: CVE-2026-128145, CVE-2026-136570 -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' != 'net11.0'" />
     <PackageReference Include="NullGuard.Fody" Version="3.1.1" PrivateAssets="All" />
     <PackageReference Include="PolySharp" Version="1.15.0">
       <PrivateAssets>all</PrivateAssets>

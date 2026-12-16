@@ -24,5 +24,11 @@ public record MessageStats(
     long Deliver = 0,
     MessageRateDetails? DeliverDetails = null,
     long Confirm = 0,
-    MessageRateDetails? ConfirmDetails = null
+    MessageRateDetails? ConfirmDetails = null,
+    long GetEmpty = 0,
+    MessageRateDetails? GetEmptyDetails = null,
+    long DropUnroutable = 0,
+    MessageRateDetails? DropUnroutableDetails = null,
+    long ReturnUnroutable = 0,
+    MessageRateDetails? ReturnUnroutableDetails = null
 );

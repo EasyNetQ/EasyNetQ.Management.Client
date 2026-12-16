@@ -223,9 +223,9 @@ namespace EasyNetQ.Management.Client
         [Refit.Get("/api/queues/{vhostName}")]
         System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Queue>> GetQueuesAsync(string vhostName, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.StatsCriteria? statsCriteria = null, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/queues")]
-        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync([Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.PageCriteria pageCriteria, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync([Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.PageCriteria pageCriteria, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/queues/{vhostName}")]
-        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(string vhostName, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.PageCriteria pageCriteria, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(string vhostName, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.PageCriteria pageCriteria, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/shovels")]
         System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.ShovelStatus>> GetShovelStatusesAsync(System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/shovels/{vhostName}")]
@@ -253,7 +253,7 @@ namespace EasyNetQ.Management.Client
         [Refit.Get("/api/users/without-permissions")]
         System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.User>> GetUsersWithoutPermissionsAsync(System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/vhosts/{vhostName}")]
-        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(string vhostName, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter))] EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/vhosts/{vhostName}/channels")]
         System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Channel>> GetVhostChannelsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/vhost-limits")]
@@ -265,7 +265,7 @@ namespace EasyNetQ.Management.Client
         [Refit.Get("/api/vhosts/{vhostName}/topic-permissions")]
         System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.TopicPermission>> GetVhostTopicPermissionsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Get("/api/vhosts")]
-        System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Vhost>> GetVhostsAsync(System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Vhost>> GetVhostsAsync([Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter?))] EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, [Refit.QueryConverter(typeof(EasyNetQ.Management.Client.CriteriaQueryConverter?))] EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Post("/api/definitions")]
         System.Threading.Tasks.Task ImportDefinitionsAsync([Refit.Body] EasyNetQ.Management.Client.Model.Definitions definitions, System.Threading.CancellationToken cancellationToken = default);
         [Refit.Post("/api/definitions/{vhostName}")]
@@ -409,7 +409,7 @@ namespace EasyNetQ.Management.Client
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Binding>> GetQueueBindingsAsync(this EasyNetQ.Management.Client.IManagementClient client, string exchangeName, EasyNetQ.Management.Client.Model.QueueName queue, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Binding>> GetQueueBindingsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, string exchangeName, string queueName, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Queue>> GetQueuesAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, EasyNetQ.Management.Client.StatsCriteria? statsCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
-        public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, EasyNetQ.Management.Client.PageCriteria pageCriteria, System.Threading.CancellationToken cancellationToken = default) { }
+        public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, EasyNetQ.Management.Client.PageCriteria pageCriteria, EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Parameter> GetShovelAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, string shovelName, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Parameter> GetShovelAsync(this EasyNetQ.Management.Client.IManagementClient client, string vhostName, string shovelName, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.ShovelStatus>> GetShovelStatusesAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, System.Threading.CancellationToken cancellationToken = default) { }
@@ -421,7 +421,7 @@ namespace EasyNetQ.Management.Client
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.UserLimits>> GetUserLimitsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.User user, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Permission>> GetUserPermissionsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.User user, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.TopicPermission>> GetUserTopicPermissionsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.User user, System.Threading.CancellationToken cancellationToken = default) { }
-        public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, System.Threading.CancellationToken cancellationToken = default) { }
+        public static System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Channel>> GetVhostChannelsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.VhostLimits>> GetVhostLimitsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, System.Threading.CancellationToken cancellationToken = default) { }
         public static System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Permission>> GetVhostPermissionsAsync(this EasyNetQ.Management.Client.IManagementClient client, EasyNetQ.Management.Client.Model.Vhost vhost, System.Threading.CancellationToken cancellationToken = default) { }
@@ -556,8 +556,8 @@ namespace EasyNetQ.Management.Client
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Binding>> GetQueueBindingsAsync(string vhostName, string exchangeName, string queueName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Queue>> GetQueuesAsync(EasyNetQ.Management.Client.StatsCriteria? statsCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Queue>> GetQueuesAsync(string vhostName, EasyNetQ.Management.Client.StatsCriteria? statsCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(EasyNetQ.Management.Client.PageCriteria pageCriteria, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(string vhostName, EasyNetQ.Management.Client.PageCriteria pageCriteria, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(EasyNetQ.Management.Client.PageCriteria pageCriteria, EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PageResult<EasyNetQ.Management.Client.Model.Queue>> GetQueuesByPageAsync(string vhostName, EasyNetQ.Management.Client.PageCriteria pageCriteria, EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.ShovelStatus>> GetShovelStatusesAsync(System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.ShovelStatus>> GetShovelStatusesAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.TopicPermission>> GetTopicPermissionsAsync(System.Threading.CancellationToken cancellationToken = default) { }
@@ -571,13 +571,13 @@ namespace EasyNetQ.Management.Client
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.TopicPermission>> GetUserTopicPermissionsAsync(string userName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.User>> GetUsersAsync(System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.User>> GetUsersWithoutPermissionsAsync(System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.Vhost> GetVhostAsync(string vhostName, EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Channel>> GetVhostChannelsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.VhostLimits>> GetVhostLimitsAsync(System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.VhostLimits>> GetVhostLimitsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Permission>> GetVhostPermissionsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.TopicPermission>> GetVhostTopicPermissionsAsync(string vhostName, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Vhost>> GetVhostsAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<EasyNetQ.Management.Client.Model.Vhost>> GetVhostsAsync(EasyNetQ.Management.Client.LengthsCriteria? lengthsCriteria = null, EasyNetQ.Management.Client.RatesCriteria? ratesCriteria = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task ImportDefinitionsAsync(EasyNetQ.Management.Client.Model.Definitions definitions, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task ImportDefinitionsAsync(string vhostName, EasyNetQ.Management.Client.Model.VhostDefinitions definitions, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<EasyNetQ.Management.Client.Model.PublishResult> PublishAsync(string vhostName, string exchangeName, EasyNetQ.Management.Client.Model.PublishInfo publishInfo, System.Threading.CancellationToken cancellationToken = default) { }
@@ -1163,7 +1163,13 @@ namespace EasyNetQ.Management.Client.Model
                     long Deliver = 0,
                     EasyNetQ.Management.Client.Model.MessageRateDetails? DeliverDetails = null,
                     long Confirm = 0,
-                    EasyNetQ.Management.Client.Model.MessageRateDetails? ConfirmDetails = null) { }
+                    EasyNetQ.Management.Client.Model.MessageRateDetails? ConfirmDetails = null,
+                    long GetEmpty = 0,
+                    EasyNetQ.Management.Client.Model.MessageRateDetails? GetEmptyDetails = null,
+                    long DropUnroutable = 0,
+                    EasyNetQ.Management.Client.Model.MessageRateDetails? DropUnroutableDetails = null,
+                    long ReturnUnroutable = 0,
+                    EasyNetQ.Management.Client.Model.MessageRateDetails? ReturnUnroutableDetails = null) { }
         public long Ack { get; init; }
         public EasyNetQ.Management.Client.Model.MessageRateDetails? AckDetails { get; init; }
         public long Confirm { get; init; }
@@ -1174,8 +1180,12 @@ namespace EasyNetQ.Management.Client.Model
         public EasyNetQ.Management.Client.Model.MessageRateDetails? DeliverGetDetails { get; init; }
         public long DeliverNoAck { get; init; }
         public EasyNetQ.Management.Client.Model.MessageRateDetails? DeliverNoAckDetails { get; init; }
+        public long DropUnroutable { get; init; }
+        public EasyNetQ.Management.Client.Model.MessageRateDetails? DropUnroutableDetails { get; init; }
         public long Get { get; init; }
         public EasyNetQ.Management.Client.Model.MessageRateDetails? GetDetails { get; init; }
+        public long GetEmpty { get; init; }
+        public EasyNetQ.Management.Client.Model.MessageRateDetails? GetEmptyDetails { get; init; }
         public long GetNoAck { get; init; }
         public EasyNetQ.Management.Client.Model.MessageRateDetails? GetNoAckDetails { get; init; }
         public long Publish { get; init; }
@@ -1188,6 +1198,8 @@ namespace EasyNetQ.Management.Client.Model
         public EasyNetQ.Management.Client.Model.MessageRateDetails? RedeliverDetails { get; init; }
         public long Return { get; init; }
         public EasyNetQ.Management.Client.Model.MessageRateDetails? ReturnDetails { get; init; }
+        public long ReturnUnroutable { get; init; }
+        public EasyNetQ.Management.Client.Model.MessageRateDetails? ReturnUnroutableDetails { get; init; }
     }
     public class Node : System.IEquatable<EasyNetQ.Management.Client.Model.Node>
     {
@@ -1803,8 +1815,20 @@ namespace EasyNetQ.Management.Client.Model
     }
     public class Vhost : System.IEquatable<EasyNetQ.Management.Client.Model.Vhost>
     {
-        public Vhost(string Name, bool Tracing = false) { }
+        public Vhost(string Name, bool Tracing = false, string? Description = null, System.Collections.Generic.IReadOnlyList<string>? Tags = null, string? DefaultQueueType = null, bool ProtectedFromDeletion = false, System.Collections.Generic.IReadOnlyDictionary<string, string>? ClusterState = null, long Messages = 0, long MessagesReady = 0, long MessagesUnacknowledged = 0, EasyNetQ.Management.Client.Model.LengthsDetails? MessagesDetails = null, EasyNetQ.Management.Client.Model.LengthsDetails? MessagesReadyDetails = null, EasyNetQ.Management.Client.Model.LengthsDetails? MessagesUnacknowledgedDetails = null, EasyNetQ.Management.Client.Model.MessageStats? MessageStats = null) { }
+        public System.Collections.Generic.IReadOnlyDictionary<string, string>? ClusterState { get; init; }
+        public string? DefaultQueueType { get; init; }
+        public string? Description { get; init; }
+        public EasyNetQ.Management.Client.Model.MessageStats? MessageStats { get; init; }
+        public long Messages { get; init; }
+        public EasyNetQ.Management.Client.Model.LengthsDetails? MessagesDetails { get; init; }
+        public long MessagesReady { get; init; }
+        public EasyNetQ.Management.Client.Model.LengthsDetails? MessagesReadyDetails { get; init; }
+        public long MessagesUnacknowledged { get; init; }
+        public EasyNetQ.Management.Client.Model.LengthsDetails? MessagesUnacknowledgedDetails { get; init; }
         public string Name { get; init; }
+        public bool ProtectedFromDeletion { get; init; }
+        public System.Collections.Generic.IReadOnlyList<string>? Tags { get; init; }
         public bool Tracing { get; init; }
     }
     public class VhostDefinitions : System.IEquatable<EasyNetQ.Management.Client.Model.VhostDefinitions>
