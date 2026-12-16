@@ -114,6 +114,54 @@ public class RecentApiTests(RabbitMqFixture fixture)
     }
 
     [Fact]
+    public async Task Should_get_a_vhost_with_its_settings_and_stats()
+    {
+        const string name = "stats_vhost";
+        await Client.CreateVhostAsync(name, new VhostInfo(Description: "Orders", Tags: "a,b", DefaultQueueType: Model.QueueType.Quorum));
+        await Client.CreatePermissionAsync(name, fixture.User, new PermissionInfo());
+        await Client.CreateQueueAsync(name, "stats", new QueueInfo());
+        await Client.PublishAsync(name, "amq.default", new PublishInfo("stats", "hello"));
+
+        var vhost = await EventuallyAsync(
+            () => Client.GetVhostAsync(name, new LengthsCriteria(60, 5), new RatesCriteria(60, 5)), v => v.Messages == 1);
+
+        vhost.Description.Should().Be("Orders");
+        vhost.Tags.Should().BeEquivalentTo("a", "b");
+        vhost.DefaultQueueType.Should().Be("quorum");
+        vhost.MessagesDetails!.Samples.Should().NotBeNullOrEmpty();
+        vhost.MessageStats!.PublishDetails!.Samples.Should().NotBeNullOrEmpty();
+        await Client.DeleteVhostAsync(name);
+    }
+
+    [Fact]
+    public async Task Should_page_queues_with_their_samples()
+    {
+        const string name = "paged_stats_vhost";
+        await CreateVhostAsync(name);
+        await Client.CreateQueueAsync(name, "stats", new QueueInfo());
+
+        var page = await EventuallyAsync(
+            () => Client.GetQueuesByPageAsync(name, new PageCriteria(1, 100), new LengthsCriteria(60, 5), new RatesCriteria(60, 5)),
+            p => p.Items.Any(q => q.MessagesDetails?.Samples is { Count: > 0 }));
+
+        page.Items.Should().ContainSingle().Which.MessagesDetails!.Samples.Should().NotBeNullOrEmpty();
+        await Client.DeleteVhostAsync(name);
+    }
+
+    // Counts lag by the management plugin's statistics interval.
+    private static async Task<T> EventuallyAsync<T>(Func<Task<T>> get, Func<T, bool> done)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(30);
+        var value = await get();
+        while (!done(value) && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(500);
+            value = await get();
+        }
+        return value;
+    }
+
+    [Fact]
     public async Task Should_protect_a_vhost_from_deletion()
     {
         if (fixture.RabbitmqVersion < new Version("4.1")) return;

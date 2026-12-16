@@ -93,6 +93,28 @@ public class ManagementClientRequestTests
     }
 
     [Fact]
+    public async Task Sends_lengths_and_rates_criteria_for_a_vhost()
+    {
+        var (client, handler) = Create(content: """{"name":"shop"}""");
+
+        await client.GetVhostAsync("shop", new LengthsCriteria(3600, 60), new RatesCriteria(3600, 60));
+
+        handler.Requests.Single().Uri.Should().Be(
+            "http://localhost:15672/api/vhosts/shop?lengths_age=3600&lengths_incr=60&msg_rates_age=3600&msg_rates_incr=60");
+    }
+
+    [Fact]
+    public async Task Sends_rates_criteria_with_a_page_of_queues()
+    {
+        var (client, handler) = Create(content: """{"filtered_count":0,"item_count":0,"items":[],"page":1,"page_count":0,"page_size":100,"total_count":0}""");
+
+        await client.GetQueuesByPageAsync("/", new PageCriteria(1, 100), ratesCriteria: new RatesCriteria(86400, 3600));
+
+        handler.Requests.Single().Uri.Should().Be(
+            "http://localhost:15672/api/queues/%2F?page=1&page_size=100&name=&use_regex=false&pagination=true&msg_rates_age=86400&msg_rates_incr=3600");
+    }
+
+    [Fact]
     public async Task Sends_no_query_without_criteria()
     {
         var (client, handler) = Create(statusCode: HttpStatusCode.NoContent, content: "");
