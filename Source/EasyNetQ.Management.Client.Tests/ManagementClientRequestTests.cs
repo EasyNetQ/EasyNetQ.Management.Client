@@ -93,6 +93,28 @@ public class ManagementClientRequestTests
     }
 
     [Fact]
+    public async Task Sends_lengths_and_rates_criteria_for_a_vhost()
+    {
+        var (client, handler) = Create(content: """{"name":"shop"}""");
+
+        await client.GetVhostAsync("shop", new LengthsCriteria(3600, 60), new RatesCriteria(3600, 60));
+
+        handler.Requests.Single().Uri.Should().Be(
+            "http://localhost:15672/api/vhosts/shop?lengths_age=3600&lengths_incr=60&msg_rates_age=3600&msg_rates_incr=60");
+    }
+
+    [Fact]
+    public async Task Sends_rates_criteria_with_a_page_of_queues()
+    {
+        var (client, handler) = Create(content: """{"filtered_count":0,"item_count":0,"items":[],"page":1,"page_count":0,"page_size":100,"total_count":0}""");
+
+        await client.GetQueuesByPageAsync("/", new PageCriteria(1, 100), ratesCriteria: new RatesCriteria(86400, 3600));
+
+        handler.Requests.Single().Uri.Should().Be(
+            "http://localhost:15672/api/queues/%2F?page=1&page_size=100&name=&use_regex=false&pagination=true&msg_rates_age=86400&msg_rates_incr=3600");
+    }
+
+    [Fact]
     public async Task Sends_no_query_without_criteria()
     {
         var (client, handler) = Create(statusCode: HttpStatusCode.NoContent, content: "");
@@ -185,6 +207,48 @@ public class ManagementClientRequestTests
 
         using var response = await httpClient.GetAsync("/api/nodes");
         response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Sends_the_certificate_expiration_unit_in_lower_case()
+    {
+        var (client, handler) = Create(statusCode: HttpStatusCode.ServiceUnavailable, content: """{"status":"failed"}""");
+
+        (await client.HaveAnyCertificatesExpiringAsync(3, CertificateExpirationUnit.Weeks)).Should().BeTrue();
+
+        handler.Requests.Single().Uri.Should().Be("http://localhost:15672/api/health/checks/certificate-expiration/3/weeks");
+    }
+
+    [Fact]
+    public async Task Bulk_deletes_users_by_name()
+    {
+        var (client, handler) = Create(statusCode: HttpStatusCode.NoContent, content: "");
+
+        await client.DeleteUsersAsync(["alice", "bob"]);
+
+        handler.Requests.Single().Should().Be(new SentRequest(
+            HttpMethod.Post, "http://localhost:15672/api/users/bulk-delete", "Basic Z3Vlc3Q6c2VjcmV0", """{"users":["alice","bob"]}""", 25));
+    }
+
+    [Fact]
+    public async Task Reads_vhost_limits_with_dashed_names()
+    {
+        var (client, handler) = Create(content: """[{"vhost":"/","value":{"max-connections":10,"max-queues":5}}]""");
+
+        var limits = await client.GetVhostLimitsAsync("/");
+
+        limits.Single().Should().Be(new VhostLimits("/", new VhostLimitValues(MaxConnections: 10, MaxQueues: 5)));
+        handler.Requests.Single().Uri.Should().Be("http://localhost:15672/api/vhost-limits/%2F");
+    }
+
+    [Fact]
+    public async Task Escapes_the_user_of_a_connection_listing()
+    {
+        var (client, handler) = Create(content: "[]");
+
+        await client.GetUserConnectionsAsync("ci/deploy user");
+
+        handler.Requests.Single().Uri.Should().Be("http://localhost:15672/api/connections/username/ci%2Fdeploy%20user");
     }
 
     // Native AOT serializes only what the context lists.

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "shop",
+    "description": "Orders and payments",
+    "tags": ["production", "eu"],
+    "default_queue_type": "quorum",
+    "protected_from_deletion": true,
+    "metadata": {
+      "description": "Orders and payments",
+      "tags": ["production", "eu"],
+      "default_queue_type": "quorum"
+    },
+    "tracing": false,
+    "cluster_state": { "rabbit@localhost": "running" },
+    "messages_ready": 3,
+    "messages_ready_details": { "rate": 0.0 },
+    "messages_unacknowledged": 1,
+    "messages_unacknowledged_details": { "rate": 0.0 },
+    "messages": 4,
+    "messages_details": {
+      "avg": 3.5,
+      "avg_rate": 0.1,
+      "rate": 0.2,
+      "samples": [
+        { "sample": 4, "timestamp": 1797422400000 },
+        { "sample": 3, "timestamp": 1797421800000 }
+      ]
+    },
+    "message_stats": {
+      "publish": 9,
+      "publish_details": {
+        "avg": 8.5,
+        "avg_rate": 0.05,
+        "rate": 0.1,
+        "samples": [
+          { "sample": 9, "timestamp": 1797422400000 },
+          { "sample": 8, "timestamp": 1797421800000 }
+        ]
+      },
+      "deliver_get": 5,
+      "deliver_get_details": { "rate": 0.0 },
+      "get_empty": 2,
+      "get_empty_details": { "rate": 0.0 },
+      "drop_unroutable": 1,
+      "drop_unroutable_details": { "rate": 0.0 },
+      "return_unroutable": 0,
+      "return_unroutable_details": { "rate": 0.0 }
+    }
+  },
+  {
+    "name": "/",
+    "description": "Default virtual host",
+    "tags": [],
+    "default_queue_type": "undefined",
+    "metadata": { "description": "Default virtual host", "tags": [] },
+    "tracing": false,
+    "cluster_state": { "rabbit@localhost": "running" }
+  }
+]
