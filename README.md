@@ -29,7 +29,7 @@ var orders = await client.GetQueueAsync("/", "orders");
 await client.PurgeAsync(orders);
 ```
 
-- **Targets** .NET 10, .NET 11 and .NET Framework 4.8
+- **Targets** .NET 10, .NET 11 and .NET Framework 4.7
 - **Your own `HttpClient`**: `new ManagementClient(httpClient, user, password)` uses its `BaseAddress`, handlers and timeout, and leaves it open on dispose
 - **Errors**: a failed call throws `UnexpectedHttpStatusCodeException` with the `StatusCode` and the response body
 - **Overloads taking the model**: methods with a vhost, queue, exchange or user name also accept a `Vhost`, `QueueName`, `ExchangeName` or `User`
