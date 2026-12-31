@@ -53,7 +53,7 @@ jobs:
           - os: ubuntu-latest
             framework: net11.0
           - os: windows-latest
-            framework: net48
+            framework: net47
       fail-fast: true
     steps:
       - name: Checkout
@@ -90,7 +90,7 @@ jobs:
           - os: ubuntu-latest
             framework: net11.0
           # - os: windows-latest
-          #   framework: net48
+          #   framework: net47
       fail-fast: true
     steps:
       - name: Checkout
